@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fashion Park | समस्तीपुर</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #f6f7f9; color: #1f2937; line-height: 1.5; }
+    header {
+      background: #111827; color: #fff; padding: 14px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      position: sticky; top: 0; z-index: 10;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { width: 42px; height: 42px; object-fit: cover; border-radius: 8px; background: #fff; }
+    .brand h1 { font-size: 1.15rem; }
+    .cart-btn {
+      background: #f59e0b; color: #111827; border: none; padding: 8px 14px;
+      border-radius: 8px; font-weight: 700; cursor: pointer;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1f2937, #374151); color: #fff;
+      padding: 28px 18px; text-align: center;
+    }
+    .hero p { opacity: 0.9; margin-top: 6px; font-size: 0.95rem; }
+    .container { max-width: 980px; margin: 20px auto; padding: 0 14px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .filter-btn {
+      padding: 7px 14px; border: 1px solid #d1d5db; background: #fff;
+      border-radius: 999px; cursor: pointer; font-size: 0.9rem;
+    }
+    .filter-btn.active { background: #111827; color: #fff; border-color: #111827; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px;
+    }
+    .card {
+      background: #fff; border-radius: 12px; padding: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .badge { font-size: 0.75rem; color: #6b7280; text-transform: uppercase; font-weight: 600; }
+    .card h3 { font-size: 1rem; margin: 6px 0; }
+    .price { font-weight: 700; color: #111827; margin-bottom: 10px; }
+    .add-btn {
+      width: 100%; padding: 9px; border: none; border-radius: 8px;
+      background: #111827; color: #fff; font-weight: 600; cursor: pointer;
+    }
+    .cart-box {
+      margin-top: 26px; background: #fff; border-radius: 12px; padding: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .cart-item { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #f3f4f6; font-size: 0.92rem; }
+    .demo-note {
+      margin-top: 12px; font-size: 0.82rem; color: #92400e; background: #fef3c7;
+      padding: 10px; border-radius: 8px;
+    }
+    footer {
+      margin-top: 32px; background: #111827; color: #e5e7eb;
+      padding: 20px 16px; text-align: center; font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="fashion-park-logo.jpg" alt="Fashion Park Logo" />
+      <h1>Fashion Park</h1>
+    </div>
+    <button class="cart-btn" onclick="scrollToCart()">कार्ट (<span id="cart-count">0</span>)</button>
+  </header>
+
+  <section class="hero">
+    <h2>नया कलेक्शन — Fashion Park</h2>
+    <p>गैलियन चौक, समस्तीपुर • डेमो स्टोरफ़्रंट प्रीव्यू</p>
+  </section>
+
+  <main class="container">
+    <div class="filters" id="filters">
+      <button class="filter-btn active" onclick="filterProducts('All', this)">सभी</button>
+      <button class="filter-btn" onclick="filterProducts('Men', this)">पुरुष</button>
+      <button class="filter-btn" onclick="filterProducts('Women', this)">महिला</button>
+      <button class="filter-btn" onclick="filterProducts('Kids', this)">बच्चे</button>
+    </div>
+
+    <div class="grid" id="product-grid"></div>
+
+    <section class="cart-box" id="cart-section">
+      <h3>आपका कार्ट (Demo Cart)</h3>
+      <div id="cart-items" style="margin-top: 10px;">कार्ट अभी खाली है।</div>
+      <p style="margin-top: 12px; font-weight: 700;">कुल राशि: ₹<span id="cart-total">0</span></p>
+      <div class="demo-note">
+        यह केवल डेमो प्रीव्यू है। असली ऑनलाइन पेमेंट और ऑर्डर के लिए बैकएंड तथा पेमेंट गेटवे जोड़ना आवश्यक है।
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Fashion Park</strong></p>
+    <p>Galiyan Chowk, Samastipur, Bihar 848125</p>
+    <p>फ़ोन: 7004079835</p>
+  </footer>
+
+  <script>
+    const products = [
+      { id: 1, name: "कॉटन कैजुअल शर्ट", category: "Men", price: 699 },
+      { id: 2, name: "फेस्टिव कुर्ता सेट", category: "Women", price: 1299 },
+      { id: 3, name: "किड्स पार्टी वियर", category: "Kids", price: 599 },
+      { id: 4, name: "डेनिम जींस", category: "Men", price: 999 }
+    ];
+
+    let cart = [];
+
+    function renderProducts(list) {
+      const grid = document.getElementById("product-grid");
+      grid.innerHTML = list.map(p => `
+        <div class="card">
+          <div>
+            <span class="badge">${p.category}</span>
+            <h3>${p.name}</h3>
+          </div>
+          <div>
+            <div class="price">₹${p.price}</div>
+            <button class="add-btn" onclick="addToCart(${p.id})">कार्ट में जोड़ें</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function filterProducts(category, btn) {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      if (category === "All") renderProducts(products);
+      else renderProducts(products.filter(p => p.category === category));
+    }
+
+    function addToCart(id) {
+      const item = products.find(p => p.id === id);
+      if (item) {
+        cart.push(item);
+        updateCart();
+      }
+    }
+
+    function updateCart() {
+      document.getElementById("cart-count").textContent = cart.length;
+      const itemsDiv = document.getElementById("cart-items");
+      if (cart.length === 0) {
+        itemsDiv.innerHTML = "कार्ट अभी खाली है।";
+      } else {
+        itemsDiv.innerHTML = cart.map((item, idx) => `
+          <div class="cart-item">
+            <span>${idx + 1}. ${item.name}</span>
+            <strong>₹${item.price}</strong>
+          </div>
+        `).join("");
+      }
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+      document.getElementById("cart-total").textContent = total;
+    }
+
+    function scrollToCart() {
+      document.getElementById("cart-section").scrollIntoView({ behavior: "smooth" });
+    }
+
+    renderProducts(products);
+  </script>
+</body>
+</html>
