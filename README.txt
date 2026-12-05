@@ -10,5 +10,5 @@ Before accepting real orders/payments:
 
 Business details currently included:
 Fashion Park
-Galiyan Chowk, Samastipur, Bihar 848125
+Gadiya Chowk, Samastipur, Bihar 848125
 7004079835
