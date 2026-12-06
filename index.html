@@ -38,6 +38,10 @@
       background: #fff; border-radius: 12px; padding: 14px;
       box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; flex-direction: column; justify-content: space-between;
     }
+    .product-img {
+      width: 100%; height: 190px; object-fit: cover;
+      border-radius: 8px; margin-bottom: 10px; background: #f3f4f6;
+    }
     .badge { font-size: 0.75rem; color: #6b7280; text-transform: uppercase; font-weight: 600; }
     .card h3 { font-size: 1rem; margin: 6px 0; }
     .price { font-weight: 700; color: #111827; margin-bottom: 10px; }
@@ -50,6 +54,13 @@
       box-shadow: 0 2px 8px rgba(0,0,0,0.06);
     }
     .cart-item { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #f3f4f6; font-size: 0.92rem; }
+    .payment-box { margin-top: 14px; }
+    .payment-note { font-size: 0.85rem; color: #4b5563; margin-bottom: 8px; }
+    .pay-btn {
+      display: block; width: 100%; text-align: center; padding: 11px 14px;
+      border-radius: 8px; background: #111827; color: #fff;
+      text-decoration: none; font-weight: 700;
+    }
     .demo-note {
       margin-top: 12px; font-size: 0.82rem; color: #92400e; background: #fef3c7;
       padding: 10px; border-radius: 8px;
@@ -71,7 +82,7 @@
 
   <section class="hero">
     <h2>नया कलेक्शन — Fashion Park</h2>
-    <p>गैलियन चौक, समस्तीपुर • डेमो स्टोरफ़्रंट प्रीव्यू</p>
+    <p>गड़िया चौक, समस्तीपुर • डेमो स्टोरफ़्रंट प्रीव्यू</p>
   </section>
 
   <main class="container">
@@ -88,6 +99,16 @@
       <h3>आपका कार्ट (Demo Cart)</h3>
       <div id="cart-items" style="margin-top: 10px;">कार्ट अभी खाली है।</div>
       <p style="margin-top: 12px; font-weight: 700;">कुल राशि: ₹<span id="cart-total">0</span></p>
+
+      <div class="payment-box">
+        <p class="payment-note">
+          भुगतान के लिए नीचे दिए बटन पर क्लिक करें और पेमेंट पेज पर कार्ट की कुल राशि भरें।
+        </p>
+        <a id="payment-link-btn" class="pay-btn" href="https://payments.cashfree.com/links?code=gbe1jbq8spe0_SSXE" target="_blank" rel="noopener noreferrer">
+          पेमेंट लिंक से भुगतान करें
+        </a>
+      </div>
+
       <div class="demo-note">
         यह केवल डेमो प्रीव्यू है। असली ऑनलाइन पेमेंट और ऑर्डर के लिए बैकएंड तथा पेमेंट गेटवे जोड़ना आवश्यक है।
       </div>
@@ -101,11 +122,15 @@
   </footer>
 
   <script>
+    const PAYMENT_LINK = "https://payments.cashfree.com/links?code=gbe1jbq8spe0_SSXE";
+
+    // नीचे image में अपनी अपलोड की गई फ़ोटो का बिल्कुल सही नाम लिखें
     const products = [
-      { id: 1, name: "कॉटन कैजुअल शर्ट", category: "Men", price: 699 },
-      { id: 2, name: "फेस्टिव कुर्ता सेट", category: "Women", price: 1299 },
-      { id: 3, name: "किड्स पार्टी वियर", category: "Kids", price: 599 },
-      { id: 4, name: "डेनिम जींस", category: "Men", price: 999 }
+      { id: 1, name: "कॉटन कैजुअल शर्ट", category: "Men", price: 699, image: "shirt1.jpg" },
+      { id: 2, name: "फेस्टिव कुर्ता सेट", category: "Women", price: 1299, image: "kurta1.jpg" },
+      { id: 3, name: "किड्स पार्टी वियर", category: "Kids", price: 599, image: "kids1.jpg" },
+      { id: 4, name: "डेनिम जींस", category: "Men", price: 999, image: "jeans1.jpg" },
+      { id: 5, Ladies shawl: "Ladies Shawl (महिला शॉल)", category: "Women", price: 1020, image: "ladies-shawl.jpg" }
     ];
 
     let cart = [];
@@ -115,6 +140,7 @@
       grid.innerHTML = list.map(p => `
         <div class="card">
           <div>
+            <img class="product-img" src="${p.image}" alt="${p.name}" onerror="this.style.display='none'" />
             <span class="badge">${p.category}</span>
             <h3>${p.name}</h3>
           </div>
@@ -162,6 +188,7 @@
       document.getElementById("cart-section").scrollIntoView({ behavior: "smooth" });
     }
 
+    document.getElementById("payment-link-btn").href = PAYMENT_LINK;
     renderProducts(products);
   </script>
 </body>
